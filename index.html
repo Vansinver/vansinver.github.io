@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vansinver｜高数学习平台</title>
+<meta name="description" content="Vansinver 的个人站点：高数学习工具、学习资料入口与个人介绍。">
+<style>
+  :root {
+    --bg: #0d1014;
+    --panel: #151a21;
+    --panel-2: #1b222b;
+    --line: #28313c;
+    --text: #e8edf2;
+    --muted: #97a3b2;
+    --accent: #f0a94b;
+    --accent-2: #5fb6d8;
+    --radius: 14px;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+  /* ===== 顶部导航（吸顶） ===== */
+  header.nav {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(13,16,20,.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+  .brand { display: flex; align-items: baseline; gap: 10px; }
+  .brand b { font-size: 18px; letter-spacing: .5px; }
+  .brand span { font-size: 12px; color: var(--muted); }
+  .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+  .tabs a { padding: 6px 12px; border-radius: 999px; font-size: 14px; color: var(--muted); transition: background .15s, color .15s; }
+  .tabs a:hover { color: var(--text); background: var(--panel-2); }
+  .tabs a.on { color: #14181d; background: var(--accent); font-weight: 600; }
+
+  section.view { display: none; padding: 44px 0 72px; }
+  section.view.on { display: block; }
+
+  /* ===== 首页 ===== */
+  .hero { padding: 28px 0 36px; }
+  .hero .kicker { display: inline-block; font-size: 12px; letter-spacing: 2px; color: var(--accent); border: 1px solid rgba(240,169,75,.4); border-radius: 999px; padding: 3px 12px; }
+  .hero h1 { font-size: clamp(30px, 5vw, 52px); line-height: 1.25; margin: 18px 0 14px; font-weight: 800; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p { color: var(--muted); max-width: 640px; font-size: 16px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 10px; font-size: 15px; font-weight: 600; border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; transition: transform .12s, border-color .12s; }
+  .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: #14181d; border-color: var(--accent); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-top: 40px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .stat b { display: block; font-size: 24px; color: var(--accent); }
+  .stat span { font-size: 13px; color: var(--muted); }
+
+  .sec-title { display: flex; align-items: baseline; gap: 12px; margin: 8px 0 20px; }
+  .sec-title h2 { font-size: 22px; }
+  .sec-title span { font-size: 13px; color: var(--muted); }
+
+  /* ===== 卡片网格 ===== */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .filters button { background: var(--panel); border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 6px 14px; font-size: 13px; cursor: pointer; }
+  .filters button.on { background: var(--accent-2); color: #0d1014; border-color: var(--accent-2); font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform .15s, border-color .15s; }
+  .card:hover { transform: translateY(-3px); border-color: #3b4756; }
+  .cover { height: 150px; display: flex; align-items: flex-end; padding: 14px; }
+  .cover span { font-size: 12px; background: rgba(0,0,0,.45); padding: 3px 10px; border-radius: 999px; }
+  .c1 { background: linear-gradient(135deg, #243447, #f0a94b); }
+  .c2 { background: linear-gradient(135deg, #1b2a33, #5fb6d8); }
+  .c3 { background: linear-gradient(135deg, #2b2233, #b98ad8); }
+  .c4 { background: linear-gradient(135deg, #1f2d27, #7fc79a); }
+  .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .card-body h3 { font-size: 17px; }
+  .card-body p { font-size: 14px; color: var(--muted); flex: 1; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tags span { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; }
+  .card-link { font-size: 13px; color: var(--accent); font-weight: 600; }
+  .empty { border: 1px dashed var(--line); border-radius: var(--radius); padding: 34px 20px; text-align: center; color: var(--muted); font-size: 14px; }
+
+  /* ===== 学习资料 ===== */
+  .res { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .res-item { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .res-item h3 { font-size: 16px; }
+  .res-item p { font-size: 13px; color: var(--muted); flex: 1; }
+  .res-item .st { font-size: 12px; color: var(--accent-2); }
+  .note { margin-top: 18px; font-size: 13px; color: var(--muted); border-left: 3px solid var(--accent); padding: 8px 12px; background: var(--panel-2); border-radius: 0 8px 8px 0; }
+
+  /* ===== 关于 ===== */
+  .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .panel h3 { font-size: 17px; margin-bottom: 12px; }
+  .panel p { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+  .kv { display: flex; flex-direction: column; gap: 10px; }
+  .kv div { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; border-bottom: 1px dashed var(--line); padding-bottom: 8px; }
+  .kv div span:first-child { color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 13px; }
+  .foot-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+  @media (max-width: 760px) {
+    .about { grid-template-columns: 1fr; }
+    .nav-inner { height: auto; padding: 10px 0; flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 导航 ===== -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#/home"><b>Vansinver</b></a>
+    <nav class="tabs" id="tabs">
+      <a href="#/home" data-v="home">首页</a>
+      <a href="#/platform" data-v="platform">学习平台</a>
+      <a href="#/materials" data-v="materials">备考知识库</a>
+      <a href="#/products" data-v="products">产品</a>
+      <a href="#/about" data-v="about">关于我</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== 视图：首页 ===== -->
+<section class="view" id="v-home">
+  <div class="wrap">
+    <div class="sec-title"><h2>AI</h2><span>待填写</span></div>
+    <div class="empty">这里暂时还没有内容，等想清楚要写什么再补上。</div>
+
+    <div class="stats">
+      <div class="stat"><b>1</b><span>已上线的在线工具</span></div>
+      <div class="stat"><b>0</b><span>已上传的学习资料</span></div>
+      <div class="stat"><b>2026</b><span>开始搭建这个平台</span></div>
+    </div>
+
+    <div class="sec-title"><h2>平台内容</h2><span>持续更新</span></div>
+    <div class="grid" id="home-items"></div>
+  </div>
+</section>
+
+<!-- ===== 视图：学习平台 ===== -->
+<section class="view" id="v-platform">
+  <div class="wrap">
+    <div class="sec-title"><h2>学习平台</h2><span>待填写</span></div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="items"></div>
+  </div>
+</section>
+
+<!-- ===== 视图：学习资料 ===== -->
+<section class="view" id="v-materials">
+  <div class="wrap">
+    <div class="sec-title"><h2>备考知识库 + AI 私教</h2><span>待填写</span></div>
+    <div class="empty">这里暂时还没有内容，等想清楚要写什么再补上。</div>
+  </div>
+</section>
+
+<!-- ===== 视图：产品 ===== -->
+<section class="view" id="v-products">
+  <div class="wrap">
+    <div class="sec-title"><h2>产品</h2><span>敬请期待</span></div>
+    <div class="empty">这里暂时还没有内容，等想清楚要放什么产品再补上。</div>
+  </div>
+</section>
+
+<!-- ===== 视图：关于 ===== -->
+<section class="view" id="v-about">
+  <div class="wrap">
+    <div class="sec-title"><h2>关于我</h2><span>待填写</span></div>
+    <div class="empty">这里暂时还没有内容，等想清楚要写什么再补上。</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© 2026 Vansinver</span>
+    <span>vansinver.top</span>
+  </div>
+</footer>
+
+<script>
+/* ===== 数据：学习平台内容（改成你自己的） ===== */
+var ITEMS = [
+  { title: "高数分步计算器", cover: "c2",
+    desc: "把计算题拆成分步过程，每一步都能对照检查，适合自己做题时核对思路。",
+    tags: ["已上线"], link: "https://vansinver.github.io/calculus-step-entry/", linkText: "打开工具 →" }
+];
+
+var CATS = ["全部"];
+var curCat = "全部";
+
+function cardHTML(w) {
+  var tags = w.tags.map(function (t) { return "<span>" + t + "</span>"; }).join("");
+  var link = w.link ? '<a class="card-link" href="' + w.link + '" target="_blank" rel="noopener">' + w.linkText + '</a>'
+                    : '<span class="card-link" style="color:var(--muted)">' + w.linkText + '</span>';
+  return '<article class="card">' +
+    '<div class="cover ' + w.cover + '"></div>' +
+    '<div class="card-body"><h3>' + w.title + '</h3><p>' + w.desc + '</p>' +
+    '<div class="tags">' + tags + '</div>' + link + '</div></article>';
+}
+
+function renderItems() {
+  var list = curCat === "全部" ? ITEMS : ITEMS.filter(function (w) { return w.cat === curCat; });
+  var box = document.getElementById("items");
+  box.innerHTML = list.length
+    ? list.map(cardHTML).join("")
+    : '<div class="empty">这个分类下还没有内容。</div>';
+}
+
+function renderHome() {
+  document.getElementById("home-items").innerHTML = ITEMS.slice(0, 3).map(cardHTML).join("");
+}
+
+function renderFilters() {
+  document.getElementById("filters").innerHTML = CATS.map(function (c) {
+    return '<button data-cat="' + c + '" class="' + (c === curCat ? "on" : "") + '">' + c + '</button>';
+  }).join("");
+}
+
+document.getElementById("filters").addEventListener("click", function (e) {
+  var b = e.target.closest("button");
+  if (!b) return;
+  curCat = b.getAttribute("data-cat");
+  renderFilters();
+  renderItems();
+});
+
+/* ===== hash 路由 ===== */
+function route() {
+  var v = (location.hash.replace("#/", "") || "home");
+  if (!document.getElementById("v-" + v)) v = "home";
+  document.querySelectorAll("section.view").forEach(function (s) {
+    s.classList.toggle("on", s.id === "v-" + v);
+  });
+  document.querySelectorAll("#tabs a").forEach(function (a) {
+    a.classList.toggle("on", a.getAttribute("data-v") === v);
+  });
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+
+renderFilters();
+renderItems();
+renderHome();
+route();
+</script>
+</body>
+</html>
